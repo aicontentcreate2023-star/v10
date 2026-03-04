@@ -6,6 +6,7 @@ import { SkinMixin } from '../skin-mixin';
 import '../media/container';
 import '../ui/buffering-indicator';
 import '../ui/controls';
+import '../ui/error-dialog';
 import '../ui/fullscreen-button';
 import '../ui/mute-button';
 import '../ui/pip-button';
@@ -26,7 +27,7 @@ function getTemplateHTML() {
         ${renderIcon('spinner', { class: 'media-icon' })}
       </media-buffering-indicator>
 
-      <div class="media-error" role="alertdialog" aria-labelledby="media-error-title" aria-describedby="media-error-description">
+      <media-error-dialog class="media-error" role="alertdialog" tabindex="-1" aria-labelledby="media-error-title" aria-describedby="media-error-description">
         <div class="media-error__dialog">
           <div class="media-error__content">
             <p id="media-error-title" class="media-error__title">Something went wrong.</p>
@@ -36,7 +37,7 @@ function getTemplateHTML() {
             <button type="button" class="media-button">OK</button>
           </div>
         </div>
-      </div>
+      </media-error-dialog>
 
       <media-controls class="media-controls">
         <span class="media-button-group">

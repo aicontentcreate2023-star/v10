@@ -206,6 +206,34 @@ export interface MediaTextTrackState {
   thumbnailTrackSrc: string | null;
 }
 
+export interface MediaPlaybackError {
+  /**
+   * The error code (mirrors MediaError.code constants).
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/API/MediaError/code
+   */
+  code: number;
+  /**
+   * A human-readable error message.
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/API/MediaError/message
+   */
+  message: string;
+}
+
+export interface MediaErrorState {
+  /**
+   * The current media error, or null if none.
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/error
+   */
+  error: MediaPlaybackError | null;
+  /** Whether the error dialog has been dismissed by the user. */
+  dismissed: boolean;
+  /** Dismiss the current error dialog. */
+  dismissError(): void;
+}
+
 export interface MediaPictureInPictureState {
   /**
    * Whether picture-in-picture mode is currently active.

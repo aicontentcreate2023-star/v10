@@ -24,6 +24,7 @@ import { SkinMixin } from '../skin-mixin';
 import '../media/container';
 import '../ui/buffering-indicator';
 import '../ui/controls';
+import '../ui/error-dialog';
 import '../ui/fullscreen-button';
 import '../ui/mute-button';
 import '../ui/pip-button';
@@ -46,7 +47,7 @@ function getTemplateHTML() {
         </div>
       </media-buffering-indicator>
 
-      <div class="${error.root}" role="alertdialog" aria-labelledby="media-error-title" aria-describedby="media-error-description">
+      <media-error-dialog class="${error.root}" role="alertdialog" tabindex="-1" aria-labelledby="media-error-title" aria-describedby="media-error-description">
         <div class="${error.dialog}">
           <div class="${error.content}">
             <p id="media-error-title" class="${error.title}">Something went wrong.</p>
@@ -56,7 +57,7 @@ function getTemplateHTML() {
             <button type="button" class="${cn(button.base, button.default)}">OK</button>
           </div>
         </div>
-      </div>
+      </media-error-dialog>
 
       <media-controls data-controls="" class="${controls}">
         <media-play-button class="${cn(button.base, button.icon, iconState.play.button)}">
